@@ -3,7 +3,7 @@ import type { Game } from '../types/game';
 import { getGames } from '../services/rawg';
 
 
-export function useGames() {
+export function useGames(searchQuery?: string) {
     const [games, setGames] = useState<Game[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -15,7 +15,7 @@ export function useGames() {
             setError(null);
 
             try {
-                const gamesData = await getGames(controller.signal);
+                const gamesData = await getGames(controller.signal, searchQuery);
                 setGames(gamesData.results);
             } catch (err) {
                 if (err instanceof Error && err.name === 'AbortError') {
@@ -34,7 +34,7 @@ export function useGames() {
         return () => {
             controller.abort();
         }
-    }, []);
+    }, [searchQuery]);
 
     return {games, isLoading, error};
 }

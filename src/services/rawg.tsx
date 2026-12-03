@@ -1,10 +1,21 @@
 import type { GamesResponse } from '../types/game';
 
-export async function getGames(signal?: AbortSignal): Promise<GamesResponse> {
+export async function getGames(signal?: AbortSignal, search?: string): Promise<GamesResponse> {
     
     const key = import.meta.env.VITE_RAWG_API_KEY;
 
     const page_size = 20;
+
+    const urlParams = new URLSearchParams();
+    if(key) {
+        urlParams.append('key', key);
+    }
+    urlParams.append('page_size', page_size.toString());
+
+    const trimmedSearch = search?.trim();
+    if (trimmedSearch) {
+        urlParams.append('search', trimmedSearch);
+    }
     
     if (!key) {
         throw new Error('ERROR: API KEY NOT FOUND.');
@@ -12,7 +23,7 @@ export async function getGames(signal?: AbortSignal): Promise<GamesResponse> {
 
     await new Promise((resolve) => setTimeout(resolve, 1000));
     
-    const response = await fetch(`https://api.rawg.io/api/games?key=${key}&page_size=${page_size}`, { signal });
+    const response = await fetch(`https://api.rawg.io/api/games?${urlParams.toString()}`, { signal });
 
     if (response.ok) {
         try {
@@ -25,4 +36,4 @@ export async function getGames(signal?: AbortSignal): Promise<GamesResponse> {
         throw new Error(`ERROR: ${response.status} ${response.statusText}`);
     }
 
-}  
+}

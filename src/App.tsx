@@ -8,11 +8,7 @@ import { useState } from 'react';
 function App() {
 
   const [searchQuery, setSearchQuery] = useState('');
-  const { games, isLoading, error } = useGames();
-  const query = searchQuery.toLowerCase().trim();
-  const filteredGames = games.filter((game) =>
-    game.name.toLowerCase().trim().includes(query)
-  );
+  const { games, isLoading, error } = useGames(searchQuery);
 
   return (
     <div className="bg-zinc-950 min-h-screen text-white p-6 md:p-10">
@@ -23,13 +19,11 @@ function App() {
           <p className="text-center text-zinc-400 mt-6">Loading games...</p>
         ) : error ? (
           <p className="text-center text-red-500 mt-6">{error}</p>
-        ) : games.length === 0 ? (
-          <p className="text-center text-zinc-400 mt-6">No games in the catalog.</p>
-        ) : filteredGames.length === 0 ? (
+        ) : games.length === 0 && searchQuery.trim().length > 0 ? (
           <p className="text-center text-zinc-400 mt-6">No games found.</p>
-        ) : (
-          <GameGrid games={filteredGames} />
-        )}
+        ) : games.length > 0 ? (
+          <GameGrid games={games} />
+        ) : <p className="text-center text-zinc-400 mt-6"> No games in the catalog.</p>}
       </div>
     </div>
   )
