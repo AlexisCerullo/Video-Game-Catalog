@@ -1,8 +1,17 @@
+export interface RawgPaginatedResponse<T> {
+    count: number;
+    next: string | null;
+    previous: string | null;
+    results: T[];
+}
+
 export interface Genre {
     id: number;
     name: string;
     slug: string;   
 }
+
+export type GenresResponse = RawgPaginatedResponse<Genre>;
 
 export interface Platform {
     id: number;
@@ -13,6 +22,8 @@ export interface Platform {
 export interface ParentPlatform {
     platform: Platform;
 }
+
+export type PlatformsResponse = RawgPaginatedResponse<Platform>;
 
 export interface Game {
     id: number;
@@ -26,9 +37,4 @@ export interface Game {
     genres: Genre[];
 }
 
-export interface GamesResponse {
-    count: number;
-    next: string | null;
-    previous: string | null;
-    results: Game[];
-}
+export type GamesResponse = RawgPaginatedResponse<Game>;
