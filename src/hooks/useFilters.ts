@@ -27,7 +27,7 @@ export function useFilters() {
                 if (controller.signal.aborted || (err instanceof DOMException && err.name === 'AbortError')) {
                     return;
                 }
-                setError(err instanceof Error ? err.message : 'Failed to load filter options.')
+                err instanceof Error ? setError(err.message) : setError('Failed to load filter options.');
 
             } finally {
                 if (!controller.signal.aborted) {

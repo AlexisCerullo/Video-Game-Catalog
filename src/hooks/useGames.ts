@@ -1,9 +1,9 @@
-import { useState, useEffect} from 'react';
+import { useState, useEffect } from 'react';
 import type { Game } from '../types/game';
 import { getGames } from '../services/rawg';
 
 
-export function useGames(searchQuery?: string) {
+export function useGames(searchQuery?: string, selectedPlatforms?: string[], selectedGenres?: string[]) {
     const [games, setGames] = useState<Game[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -15,18 +15,14 @@ export function useGames(searchQuery?: string) {
             setError(null);
 
             try {
-                const gamesData = await getGames(controller.signal, searchQuery);
+                const gamesData = await getGames(controller.signal, searchQuery, selectedPlatforms, selectedGenres);
+                if (controller.signal.aborted) return;
                 setGames(gamesData.results);
             } catch (err) {
-                if (err instanceof Error && err.name === 'AbortError') {
-                    console.log('Fetch aborted');
-                    return;
-                }
+                if (controller.signal.aborted || (err instanceof DOMException && err.name === 'AbortError') || (err instanceof Error && err.name === 'AbortError')) return;
                 setError('Failed to fetch games');
             } finally {
-                if (!controller.signal.aborted) {
-                setIsLoading(false);
-                }
+                if (!controller.signal.aborted) { setIsLoading(false); }
             }
         };
 
@@ -34,7 +30,7 @@ export function useGames(searchQuery?: string) {
         return () => {
             controller.abort();
         }
-    }, [searchQuery]);
+    }, [searchQuery, selectedPlatforms, selectedGenres]);
 
-    return {games, isLoading, error};
+    return { games, isLoading, error };
 }
