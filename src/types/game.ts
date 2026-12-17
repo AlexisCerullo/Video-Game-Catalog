@@ -37,4 +37,12 @@ export interface Game {
     genres: Genre[];
 }
 
+export interface GameDetail extends Game {
+    description: string;
+    description_raw?: string | null;
+    developers: { name: string }[] | null;
+    publishers: { name: string }[] | null;
+    website: string | null;
+}
+
 export type GamesResponse = RawgPaginatedResponse<Game>;
