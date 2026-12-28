@@ -28,14 +28,14 @@ export const GameCard = ({ game }: GameCardProps) => {
                         Metacritic: {game.metacritic}
                     </div>
                 )}
-                <div className="flex flex-wrap gap-2 mt-2">
+                <div className="flex flex-wrap gap-2 mt-2 px-4">
                     {game.genres.map((genre) => (
                         <span key={genre.id} className="text-xs bg-zinc-800 text-zinc-300 px-2 py-1 rounded-md">
                             {genre.name}
                         </span>
                     ))}
                 </div>
-                <div className="flex gap-2 text-zinc-400 text-sm mt-1">
+                <div className="flex gap-2 text-zinc-400 text-sm mt-1 ">
                     {game.parent_platforms.map((parentPlatform) => (
                         <span key={parentPlatform.platform.id} className="text-xs bg-zinc-800 text-zinc-300 px-2 py-1 rounded-md">
                             {parentPlatform.platform.name}
